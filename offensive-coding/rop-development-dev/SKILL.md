@@ -1,6 +1,6 @@
 ---
 name: rop-development-dev
-description: "Auth/lab dev: ROP chain research; gadget quality, calling conventions, pivots, leak-first ASLR labs, NX/DEP modeling, reliability."
+description: "ROP chain research; gadget quality, calling conventions, pivots, leak-first ASLR labs, NX/DEP modeling, reliability."
 license: MIT
 compatibility: "x86-64 Linux (glibc) and x86-64 Windows user-mode; ARM64, kernel ROP, and browser JIT-ROP are out of scope."
 metadata:
@@ -20,6 +20,8 @@ Goal: produce **reliable, reproducible chains** — not one-shot lucky payloads.
 - Gadget discovery returns too many noisy candidates and chain stability is poor
 - A working chain breaks across OS versions or minor binary rebuilds
 - You must reason about CET/Shadow Stack / CFG feasibility before investing in ROP
+
+If the open question is still **whether and by which route the bug is exploitable** (primitive, frame layout, mitigation fit, `ret2libc` versus SROP versus data-only), start with `offensive-coding/stack-exploitation-dev`; this skill builds the chain once the route is chosen.
 
 ## Core operating model
 

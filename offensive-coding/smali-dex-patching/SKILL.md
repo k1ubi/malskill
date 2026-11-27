@@ -1,18 +1,16 @@
 ---
 name: smali-dex-patching
-description: "Auth/lab dev: patch shipped Android APKs at the DEX/smali level — bypass root/emulator checks, disable SSL pinning, strip license verification, inject logging, or alter arbitrary managed-code logic. Covers apktool decompile/rebuild, smali syntax, common patch patterns (return-void, const/4 v0 + return, method-body neutralization), multi-DEX and split-APK handling, zipalign, and v1–v4 APK signing with apksigner and uber-apk-signer. Use for authorized RE, mobile pentest, and CTF work; not for tampering with software you don't own or aren't authorized to test."
+description: "Patch shipped Android APKs at the DEX/smali level — bypass root/emulator checks, disable SSL pinning, strip license verification, inject logging, or alter arbitrary managed-code logic. Covers apktool decompile/rebuild, smali syntax, common patch patterns (return-void, const/4 v0 + return, method-body neutralization), multi-DEX and split-APK handling, zipalign, and v1–v4 APK signing with apksigner and uber-apk-signer. Use for reverse engineering, mobile pentest, and CTF work."
 license: MIT
 compatibility: "apktool 2.11+ (smali/baksmali 3.0+), Android build-tools 34.0.0+ (apksigner, zipalign), Java 17+. Optional: uber-apk-signer (multi-scheme signing), jadx-cli / jadx-gui (Java view of DEX), apk-mitm (fast pinning bypass), apksigner v4 for idsig files, apk.sh for split-APK bundling."
 metadata:
   author: AeonDave
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Smali / DEX Patching
 
 Patch the managed-code side of an Android APK: locate the check, edit the smali, rebuild, re-sign, install. Pair with `mobile-technique` for triage and target identification, `offensive-tools/rev/jadx` for the readable Java view, `android-jni-ndk` when the check lives in a native `.so`, and `reversing-technique` for deep obfuscated / packed samples.
-
-Use only against APKs you are authorized to test.
 
 ---
 
@@ -24,7 +22,7 @@ Use only against APKs you are authorized to test.
 - CTF challenge distributes a single `.apk` file with the flag or a check to defeat.
 - Confirming a vulnerability class ("this crypto key is embedded") by editing the check-in-place.
 
-Not for: dynamic-only findings, native-code-only checks (use JNI/NDK skill + Frida + Ghidra), or app resigning without authorization on Play-distributed software.
+Not for: dynamic-only findings, native-code-only checks (use JNI/NDK skill + Frida + Ghidra), or re-signing third-party Play-distributed apps.
 
 ---
 
@@ -390,7 +388,7 @@ Options:
 2. **Change the package name** (extreme; breaks intents/uris — only works for standalone reversing).
 3. **Rotate the original signature** with a lineage file (requires the original private key — you don't have it).
 
-Realistic answer: uninstall and reinstall. For persistent data testing, use `adb backup` before uninstall (if the app allows), or run against an emulator with snapshot support.
+Realistic answer: uninstall and reinstall. For persistent data testing, `adb backup` before uninstall works only when the app allows: apps targeting API 31+ are excluded unless `android:debuggable="true"`; older targets honour `allowBackup`. See [Android 12 restrictions](https://developer.android.com/about/versions/12/behavior-changes-12#adb-backup-restrictions). Otherwise run against an emulator with snapshot support.
 
 ---
 
@@ -452,6 +450,6 @@ Load on demand:
 - [references/common-patch-patterns.md](references/common-patch-patterns.md) — root detection (RootBeer, custom checks), emulator/VM detection, Frida/Magisk/Xposed detection, SSL pinning (OkHttp, TrustKit, custom TrustManagers), debug/tamper checks, license verification, Play Integrity client-side hints; load when you know the target class and need the right patch shape
 - [references/apktool-rebuild-and-signing.md](references/apktool-rebuild-and-signing.md) — apktool options, `apktool.yml`, aapt/aapt2 selection, zipalign parameters, apksigner v1/v2/v3/v4 flow, uber-apk-signer, debug keystore, split-APK bundling with apk.sh; load when the rebuild/sign step misbehaves
 - [references/dex-format-and-multidex.md](references/dex-format-and-multidex.md) — DEX file structure, string/type/proto/method/field tables, CDEX quick note, multi-DEX layout, MethodID limit (64k) workarounds, DEX injection, custom class loading; load when the target has DEX limits or you need to add substantial new code
-- [references/dynamic-dex-and-native-loaders.md](references/dynamic-dex-and-native-loaders.md) — hybrid Java/Kotlin + native `.so` + runtime DEX loader patterns (`DexClassLoader`, `InMemoryDexClassLoader`, `JNI_OnLoad`, `RegisterNatives`), Frida boundary hooks, payload recovery flow; load when the target logic is staged or hidden behind loader stubs
+- [references/dynamic-dex-and-native-loaders.md](references/dynamic-dex-and-native-loaders.md) — hybrid Java/Kotlin + native `.so` + runtime DEX loader patterns, artifact recovery, modern runtime restrictions and DEX-module host design; load when logic is staged, hidden behind loader stubs, fails after an OS/target-SDK change, or a host that loads modules must be built or reviewed
 - [references/detection-evasion.md](references/detection-evasion.md) — anti-tamper checks embedded in target (CRC of APK, signature verification, hash of `classes.dex`), how to identify and neutralize; hidden API restrictions (LSPosed HiddenApiBypass), integrity attestation client-side handling; load when a patched APK crashes or bricks itself post-install
 - [references/hooking-vs-patching.md](references/hooking-vs-patching.md) — decision matrix: static patch (this skill) vs runtime hook (Frida/LSPosed) vs manifest-only edits; when to combine; workflows for handoff between hooks and patches; load when planning the intervention strategy

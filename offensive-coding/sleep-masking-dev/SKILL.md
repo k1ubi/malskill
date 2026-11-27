@@ -1,6 +1,6 @@
 ---
 name: sleep-masking-dev
-description: "Auth/lab dev: sleep-state research; timers/APC/waitable timers, memory-at-rest, permission transitions, key lifecycle, reliability checks."
+description: "Sleep-state research; timers/APC/waitable timers, memory-at-rest, permission transitions, key lifecycle, reliability checks."
 license: MIT
 compatibility: "Windows x64 user-mode; Linux/macOS and kernel-mode sleep masking are out of scope."
 metadata:
@@ -166,4 +166,4 @@ An assertion in an upstream test is not a passing result for the current build. 
 ## References
 
 - Upstream: [jm33-m0/emp3r0r](https://github.com/jm33-m0/emp3r0r) — `core/modules/stager_linux/mask.c`, `mask_xor.c`, `stub.c`; `core/c_agent/include/stager_iface.h`
-- Companions: [`ekko reduced`](SKILL.md#ekko-reduced-timer-as-wake-only), [`ghosting`](SKILL.md#ghosting-variants). Load [public artifact review](../../knowledge-offensive/poc-weaponization/SKILL.md) when reviewing the upstream project before execution.
+- Companions: [`ekko reduced`](SKILL.md#ekko-reduced-timer-as-wake-only), [`ghosting`](SKILL.md#ghosting-variants). Load [public artifact review](../../knowledge-offensive/poc-artifact-review/SKILL.md) when reviewing the upstream project before execution.

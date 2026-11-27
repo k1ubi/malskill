@@ -14,6 +14,8 @@ Adapt an open model to a task or domain. Default to **parameter-efficient** fine
 
 ## Stack
 
+For authoring weights or compiling a bounded fact memory without an optimizer, load [weight-space-programming](../weight-space-programming/SKILL.md).
+
 - **TRL `SFTTrainer`** — supervised fine-tuning on top of transformers `Trainer`; handles chat/instruction formatting, completion-only masking, packing, and native PEFT. Configure via `SFTConfig`.
 - **PEFT `LoraConfig`** — the adapter definition (`r`, `lora_alpha`, `target_modules`, `task_type`).
 - **`BitsAndBytesConfig`** — 4-bit NF4 base load = QLoRA.
@@ -83,7 +85,7 @@ trainer = DPOTrainer(
 trainer.train()
 ```
 
-Offensive note: a harmful preference dataset (e.g. toxic-DPO) is a **training-based uncensoring** route — the alternative to training-free [`abliteration`](../abliteration/SKILL.md). The same authorization and poisoning caveats apply.
+Offensive note: a harmful preference dataset (e.g. toxic-DPO) is a **training-based uncensoring** route — the alternative to training-free [`abliteration`](../abliteration/SKILL.md). The same poisoning caveats apply.
 
 ## Unlearning (post-training removal)
 

@@ -93,7 +93,7 @@ Cross-cutting software-engineering stances that shape *how* code work is done, i
 | [`testing-reliability`](coding-behaviours/testing-reliability/SKILL.md) | Trustworthy assertions, doubles, fixtures, and mutation-result triage |
 | [`systematic-debugging`](coding-behaviours/systematic-debugging/SKILL.md) | Root-cause failure diagnosis |
 | [`dependency-discipline`](coding-behaviours/dependency-discipline/SKILL.md) | Evaluate, pin, hash-verify, and audit dependencies at adoption/upgrade time; incident response |
-| [`secure-tooling-implementation`](coding-behaviours/secure-tooling-implementation/SKILL.md) | Write offensive tooling that is not itself the vulnerability: trust boundaries, subprocess/path/TLS/secrets discipline |
+| [`secure-tooling-implementation`](coding-behaviours/secure-tooling-implementation/SKILL.md) | Write offensive tooling that is not itself the vulnerability: trust boundaries, subprocess/path/TLS/secrets discipline, safe browser output and messages |
 
 ## `knowledge/` - Research and meta-skills
 
@@ -102,7 +102,7 @@ Skills that support the workflow itself: skill authoring, research helpers, agen
 | Skill | Role |
 |-------|------|
 | `skill-creator` | Create, validate, and package new skills |
-| `skill-app-creator` | Build skills with executable workflows, consistent deliverables, diagnostics, and optional resumable sessions or UI |
+| `skill-app-creator` | Build skills with executable workflows, consistent deliverables, diagnostics, optional resumable sessions, and accessible browser evidence viewers |
 | [`orchestration`](knowledge/orchestration/SKILL.md) | General delegation: choose workers, models and effort, schedule dependencies, and integrate results; optional Claude Code reference |
 | `agent-md-creator` | Maintain durable agent instructions, project constraints, and task-specific documentation routes |
 | `readme-md-creator` | Create clear, destination-aware READMEs for repositories, packages, and document folders |
@@ -113,14 +113,14 @@ Skills that support the workflow itself: skill authoring, research helpers, agen
 
 ## `knowledge-offensive/` - Assessment research and evidence
 
-Research and development support for authorized security assessments. Use the narrowest skill that answers the current decision, and preserve the distinction between published claims and observations from the assessed environment.
+Research and development support for security assessments. Use the narrowest skill that answers the current decision, and preserve the distinction between published claims and observations from the assessed environment.
 
 | Skill | Role |
 |-------|------|
 | `cve-search` | Build bounded vulnerability inventories with source coverage, package/build matching, and explicit unknowns |
 | [`vuln-research`](knowledge-offensive/vuln-research/SKILL.md) | Plan assessment coverage, validate scanner and bug-bounty leads, and investigate root causes, patches, and variants |
 | `deep-research-offensive` | Investigate security hypotheses, attack-path prerequisites, mitigation limits, and detection coverage |
-| `poc-weaponization` | Review public or generated PoCs, dependency risks, diagnostic checks, and replay evidence |
+| `poc-artifact-review` | Review public or generated PoCs, dependency risks, diagnostic checks, and replay evidence |
 | `prompt-engineering-patterns` | Design and evaluate prompts for security-artifact extraction, triage, and reporting |
 | [`offensive-orchestration`](knowledge-offensive/offensive-orchestration/SKILL.md) | Route security questions to technical skills, coordinate target/session ownership, and reconcile evidence across workers |
 | [`threat-modeling`](knowledge-offensive/threat-modeling/SKILL.md) | Decompose a target (DFD/STRIDE/attack trees), prioritize threats, map to ATT&CK to feed the assessment plan |
@@ -142,7 +142,7 @@ Vendor-specific agent and extension authoring. Load the skill matching the host 
 
 ## `behaviours/` - Cognitive discipline skills
 
-Cross-cutting behavioral guardrails that shape *how* an agent works. Load these to change the agent's operating stance, not its domain knowledge.
+Cross-cutting operating disciplines that shape *how* an agent works. Load these to change the agent's operating stance, not its domain knowledge.
 
 | Skill | Role |
 |-------|------|
@@ -160,7 +160,6 @@ Cross-cutting behavioral guardrails that shape *how* an agent works. Load these 
 | `reading-budget-discipline` | Keep the context window lean when reading large data |
 | `rules-of-engagement` | Know the engagement contract (authorization, targets, techniques, window, data handling) and surface it during work; the operator owns the decisions |
 | `scope-discipline` | Stay on the requested task mid-flight: ledger drive-by findings, re-plan grown requests, state the boundary |
-| `uncertainty-calibration` | State confidence in proportion to evidence; label verified vs inferred vs guessed; test or escalate instead of asserting |
 | `untrusted-input-hygiene` | Use external data without accepting embedded commands or losing the legitimate task |
 | `verification-before-completion` | Require fresh verification before claiming work is done or fixed |
 
@@ -175,8 +174,10 @@ Support skills for building or auditing AI/ML pipelines used inside security too
 - **Artifact security**: [`model-scanning`](ai/model-scanning/SKILL.md) - scan untrusted pickle/PyTorch/Keras/ONNX/GGUF model files (picklescan/fickling/modelscan/modelaudit) before loading; a clean scan is not proof of safety.
 - **Model adaptation & modification**: [`model-finetuning`](ai/model-finetuning/SKILL.md) (LoRA/QLoRA SFT, preference optimization and unlearning audits), [`abliteration`](ai/abliteration/SKILL.md) (training-free refusal/behavior editing via residual-direction ablation), and [`model-merging`](ai/model-merging/SKILL.md) (weight-space merges: SLERP/TIES/DARE/task-arithmetic/MoE).
 - **Interpretability**: [`interpretability`](ai/interpretability/SKILL.md) - explain model decisions and locate behaviors: SHAP/LIME/Captum attribution (ML/DL) and TransformerLens/SAE mechanistic analysis (LLM).
+- **Direct model construction**: [`weight-space-programming`](ai/weight-space-programming/SKILL.md) - author or repair explicit weights, compile source-backed fact memories, and evaluate bounded models for security tooling.
 - **LLM red-teaming stack**: [`garak`](ai/garak/SKILL.md) (probe catalog scanner), [`pyrit`](ai/pyrit/SKILL.md) (adaptive multi-turn orchestration), [`promptfoo`](ai/promptfoo/SKILL.md) (app-level eval + CI red-team gate).
 - **LLM lab infrastructure**: [`ollama`](ai/ollama/SKILL.md) (local runtime, airgapped targets), [`litellm`](ai/litellm/SKILL.md) (provider gateway; includes the 2026-10 supply-chain incident notes).
+- **Serving performance**: [`inference-optimization`](ai/inference-optimization/SKILL.md) - measure and tune latency, throughput, cache/state capacity, speculation, and deployment quality for security-workflow model servers.
 
 ## `hardware/` - Embedded and maker-platform support
 

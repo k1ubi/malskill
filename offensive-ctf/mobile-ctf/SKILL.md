@@ -1,6 +1,6 @@
 ---
 name: mobile-ctf
-description: "Lab/CTF: mobile challenges; APK/AAB/IPA, Android backups, DEX/smali, SQLite/XML/keystore, Unity/IL2CPP, mobile forensics."
+description: "Mobile challenges; APK/AAB/IPA, Android backups, DEX/smali, SQLite/XML/keystore, Unity/IL2CPP, mobile forensics."
 license: MIT
 compatibility: "Linux/macOS; APK/IPA/AB artifacts; jadx, apktool, Python 3, optional frida/objection for dynamic tasks."
 metadata:
@@ -261,7 +261,7 @@ frida -U -f <package_name> -l hook_crypto.js
 # See mobile-technique for full Frida script patterns
 
 # Objection — rapid assessment
-objection -g <package_name> explore
+objection -n <package_name> start            # -g and explore are deprecated aliases
 # android sslpinning disable
 # android hooking watch class com.example.CryptoClass
 ```
